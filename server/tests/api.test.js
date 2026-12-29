@@ -38,3 +38,32 @@ test('phones without token is 401', async () => {
   const res = await fetch(`${base}/api/phones`);
   assert.equal(res.status, 401);
 });
+
+test('sales without token is 401', async () => {
+  const res = await fetch(`${base}/api/sales`);
+  assert.equal(res.status, 401);
+});
+
+test('installments without token is 401', async () => {
+  const res = await fetch(`${base}/api/installments`);
+  assert.equal(res.status, 401);
+});
+
+test('customers without token is 401', async () => {
+  const res = await fetch(`${base}/api/customers`);
+  assert.equal(res.status, 401);
+});
+
+test('create sale without token is 401', async () => {
+  const res = await fetch(`${base}/api/sales`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items: [] }),
+  });
+  assert.equal(res.status, 401);
+});
+
+test('accessories without token is 401', async () => {
+  const res = await fetch(`${base}/api/accessories`);
+  assert.equal(res.status, 401);
+});
